@@ -1,0 +1,22 @@
+version: 0.2
+
+phases:
+  pre_build:
+    commands:
+      - echo "Starting CI process"
+
+  build:
+    commands:
+      - echo "Checking HTML file"
+      - test -s index.html
+      - grep -q "</html>" index.html
+      - bash -n deploy.sh
+
+  post_build:
+    commands:
+      - echo "Build completed"
+
+artifacts:
+  files:
+    - index.html
+    - deploy.sh
